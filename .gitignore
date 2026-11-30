@@ -1,3 +1,7 @@
-server/.env
-.env
+# Backend
+server/
 node_modules/
+
+# Environment
+.env
+server/.env
