@@ -1,0 +1,2264 @@
+:root {
+
+--navy-950: #050c18;
+
+--navy-900: #0b1d36;
+
+--navy-800: #122b4d;
+
+--cloud-50: #f6f9fc;
+
+--white: #ffffff;
+
+--tosca-500: #14b8a6;
+
+--tosca-400: #2dd4bf;
+
+--tosca-600: #0d9488;
+
+--text-dark: #0f172a;
+
+--text-muted: #475569;
+
+--border-soft: rgba(15, 23, 42, 0.09);
+
+}
+
+
+
+*,
+
+*::before,
+
+*::after {
+
+box-sizing: border-box;
+
+}
+
+
+
+html {
+
+scroll-behavior: auto;
+
+overflow-x: clip;
+
+}
+
+
+
+body {
+
+margin: 0;
+
+font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+
+background: var(--cloud-50);
+
+color: var(--text-dark);
+
+line-height: 1.6;
+
+overflow-x: clip;
+
+-webkit-font-smoothing: antialiased;
+
+}
+
+
+
+img {
+
+max-width: 100%;
+
+display: block;
+
+}
+
+
+
+.container {
+
+width: min(1180px, calc(100% - 28px));
+
+margin-inline: auto;
+
+}
+
+
+
+/* =========================================================
+
+ 1\. FLOATING LIQUID GLASS NAVBAR + BURGER DI HP
+
+ \========================================================= */
+
+.glass-nav-wrap {
+
+position: fixed;
+
+top: 12px;
+
+left: 0;
+
+right: 0;
+
+z-index: 1000;
+
+padding-inline: 14px;
+
+pointer-events: none;
+
+}
+
+
+
+.glass-nav {
+
+pointer-events: auto;
+
+width: min(1140px, 100%);
+
+margin-inline: auto;
+
+min-height: 58px;
+
+padding: 7px 14px;
+
+border-radius: 999px;
+
+background: rgba(11, 29, 54, 0.78);
+
+backdrop-filter: blur(18px) saturate(165%);
+
+-webkit-backdrop-filter: blur(18px) saturate(165%);
+
+border: 1px solid rgba(255, 255, 255, 0.16);
+
+box-shadow: 0 14px 34px rgba(5, 12, 24, 0.28);
+
+display: flex;
+
+align-items: center;
+
+justify-content: space-between;
+
+gap: 10px;
+
+position: relative;
+
+}
+
+
+
+.nav-brand {
+
+display: flex;
+
+align-items: center;
+
+gap: 9px;
+
+text-decoration: none;
+
+color: var(--white);
+
+min-width: 0;
+
+}
+
+
+
+.brand-logo {
+
+width: 34px;
+
+height: 34px;
+
+border-radius: 10px;
+
+object-fit: contain;
+
+flex-shrink: 0;
+
+}
+
+
+
+.brand-fallback {
+
+width: 34px;
+
+height: 34px;
+
+border-radius: 10px;
+
+background: linear-gradient(135deg, var(--tosca-400), var(--tosca-600));
+
+color: var(--navy-950);
+
+font-weight: 800;
+
+font-size: 0.85rem;
+
+place-items: center;
+
+flex-shrink: 0;
+
+}
+
+
+
+.brand-text {
+
+display: flex;
+
+flex-direction: column;
+
+min-width: 0;
+
+}
+
+
+
+.brand-text strong {
+
+font-size: 0.88rem;
+
+font-weight: 700;
+
+line-height: 1.2;
+
+white-space: nowrap;
+
+overflow: hidden;
+
+text-overflow: ellipsis;
+
+}
+
+
+
+.brand-text span {
+
+font-size: 0.68rem;
+
+color: rgba(255, 255, 255, 0.72);
+
+white-space: nowrap;
+
+}
+
+
+
+.nav-links {
+
+list-style: none;
+
+margin: 0;
+
+padding: 0;
+
+display: flex;
+
+align-items: center;
+
+gap: 4px;
+
+}
+
+
+
+.nav-links a {
+
+display: inline-block;
+
+text-decoration: none;
+
+color: rgba(255, 255, 255, 0.86);
+
+font-size: 0.84rem;
+
+font-weight: 600;
+
+padding: 7px 14px;
+
+border-radius: 999px;
+
+transition: background 0.2s ease, color 0.2s ease;
+
+}
+
+
+
+.nav-links a:hover {
+
+color: var(--white);
+
+background: rgba(255, 255, 255, 0.1);
+
+}
+
+
+
+.nav-links a.is-active {
+
+background: var(--tosca-500);
+
+color: var(--navy-950);
+
+font-weight: 700;
+
+box-shadow: 0 6px 18px rgba(20, 184, 166, 0.35);
+
+}
+
+
+
+.nav-actions {
+
+display: none;
+
+}
+
+
+
+.nav-burger {
+
+width: 38px;
+
+height: 38px;
+
+border-radius: 999px;
+
+border: 1px solid rgba(255, 255, 255, 0.2);
+
+background: rgba(255, 255, 255, 0.08);
+
+display: flex;
+
+flex-direction: column;
+
+align-items: center;
+
+justify-content: center;
+
+gap: 4px;
+
+cursor: pointer;
+
+padding: 0;
+
+}
+
+
+
+.nav-burger span {
+
+width: 17px;
+
+height: 2px;
+
+border-radius: 2px;
+
+background: var(--white);
+
+transition: transform 0.24s ease, opacity 0.2s ease;
+
+}
+
+
+
+.nav-burger.is-open span:nth-child(1) {
+
+transform: translateY(6px) rotate(45deg);
+
+}
+
+.nav-burger.is-open span:nth-child(2) {
+
+opacity: 0;
+
+}
+
+.nav-burger.is-open span:nth-child(3) {
+
+transform: translateY(-6px) rotate(-45deg);
+
+}
+
+
+
+/* =========================================================
+
+ 2\. HERO SECTION (TEKS SOLUSI SDM TIDAK TERPOTONG DI HP)
+
+ \========================================================= */
+
+.hero-pin {
+
+position: relative;
+
+min-height: 100svh;
+
+padding: 118px 0 56px;
+
+display: flex;
+
+align-items: center;
+
+background: var(--navy-950);
+
+color: var(--white);
+
+overflow: clip;
+
+}
+
+
+
+.hero-bg-layer {
+
+position: absolute;
+
+inset: 0;
+
+z-index: 0;
+
+}
+
+
+
+.hero-slide {
+
+position: absolute;
+
+inset: 0;
+
+background-size: cover;
+
+background-position: center;
+
+opacity: 0;
+
+transition: opacity 1.1s ease;
+
+}
+
+
+
+.hero-slide.is-active {
+
+opacity: 0.32;
+
+}
+
+
+
+.hero-overlay {
+
+position: absolute;
+
+inset: 0;
+
+z-index: 1;
+
+background: radial-gradient(circle at 20% 20%, rgba(20, 184, 166, 0.22), transparent 55%),
+
+  linear-gradient(180deg, rgba(5, 12, 24, 0.72) 0%, rgba(5, 12, 24, 0.95) 100%);
+
+}
+
+
+
+.hero-content {
+
+position: relative;
+
+z-index: 2;
+
+width: 100%;
+
+max-width: 100%;
+
+}
+
+
+
+.hero-pill {
+
+display: inline-block;
+
+max-width: 100%;
+
+padding: 6px 13px;
+
+border-radius: 999px;
+
+background: rgba(45, 212, 191, 0.14);
+
+border: 1px solid rgba(45, 212, 191, 0.35);
+
+color: var(--tosca-400);
+
+font-size: clamp(0.7rem, 2.2vw, 0.8rem);
+
+font-weight: 700;
+
+margin-bottom: 14px;
+
+}
+
+
+
+.hero-title {
+
+margin: 0 0 14px;
+
+max-width: 100%;
+
+width: 100%;
+
+font-size: clamp(1.38rem, 5.2vw, 3.25rem);
+
+font-weight: 800;
+
+line-height: 1.2;
+
+letter-spacing: -0.015em;
+
+overflow-wrap: break-word;
+
+word-wrap: break-word;
+
+}
+
+
+
+.hero-subtitle {
+
+margin: 0 0 24px;
+
+max-width: 62ch;
+
+font-size: clamp(0.86rem, 3.3vw, 1.06rem);
+
+line-height: 1.62;
+
+color: rgba(255, 255, 255, 0.82);
+
+}
+
+
+
+.hero-cta-row {
+
+display: flex;
+
+flex-wrap: wrap;
+
+gap: 10px;
+
+margin-bottom: 32px;
+
+}
+
+
+
+.btn-tosca,
+
+.btn-glass {
+
+display: inline-flex;
+
+align-items: center;
+
+justify-content: center;
+
+padding: 11px 20px;
+
+border-radius: 999px;
+
+font-size: 0.86rem;
+
+font-weight: 700;
+
+text-decoration: none;
+
+transition: transform 0.2s ease;
+
+}
+
+
+
+.btn-tosca {
+
+background: var(--tosca-500);
+
+color: var(--navy-950);
+
+box-shadow: 0 10px 24px rgba(20, 184, 166, 0.3);
+
+}
+
+
+
+.btn-glass {
+
+background: rgba(255, 255, 255, 0.1);
+
+color: var(--white);
+
+border: 1px solid rgba(255, 255, 255, 0.22);
+
+backdrop-filter: blur(10px);
+
+}
+
+
+
+.btn-tosca:hover,
+
+.btn-glass:hover {
+
+transform: translateY(-2px);
+
+}
+
+
+
+.hero-stats-grid {
+
+display: grid;
+
+grid-template-columns: repeat(3, minmax(0, 1fr));
+
+gap: 10px;
+
+max-width: 780px;
+
+}
+
+
+
+.stat-glass-card {
+
+padding: 13px 14px;
+
+border-radius: 16px;
+
+background: rgba(255, 255, 255, 0.07);
+
+border: 1px solid rgba(255, 255, 255, 0.14);
+
+backdrop-filter: blur(12px);
+
+min-width: 0;
+
+}
+
+
+
+.stat-num {
+
+font-size: clamp(1.05rem, 4.2vw, 1.95rem);
+
+font-weight: 800;
+
+color: var(--tosca-400);
+
+line-height: 1.15;
+
+}
+
+
+
+.stat-label {
+
+font-size: clamp(0.68rem, 2.3vw, 0.8rem);
+
+color: rgba(255, 255, 255, 0.78);
+
+margin-top: 4px;
+
+line-height: 1.3;
+
+}
+
+
+
+/* =========================================================
+
+ 3\. MARQUEE MITRA KERJA SAMA (10 SLOT KAPSUL)
+
+ \========================================================= */
+
+.partner-marquee-section {
+
+padding: 24px 0 30px;
+
+background: var(--white);
+
+border-bottom: 1px solid var(--border-soft);
+
+overflow: hidden;
+
+}
+
+
+
+.marquee-eyebrow {
+
+margin: 0 0 14px;
+
+text-align: center;
+
+font-size: 0.76rem;
+
+font-weight: 700;
+
+letter-spacing: 0.04em;
+
+text-transform: uppercase;
+
+color: var(--text-muted);
+
+}
+
+
+
+.partner-marquee-viewport {
+
+width: 100%;
+
+overflow: hidden;
+
+mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+
+-webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+
+}
+
+
+
+.partner-marquee-track {
+
+display: flex;
+
+width: max-content;
+
+gap: 14px;
+
+animation: partnerScrollLeft 32s linear infinite;
+
+}
+
+
+
+.partner-marquee-viewport:hover .partner-marquee-track {
+
+animation-play-state: paused;
+
+}
+
+
+
+@keyframes partnerScrollLeft {
+
+0% {
+
+  transform: translateX(0);
+
+}
+
+100% {
+
+  transform: translateX(-50%);
+
+}
+
+}
+
+
+
+.partner-pill-item {
+
+width: 158px;
+
+height: 58px;
+
+border-radius: 999px;
+
+background: var(--cloud-50);
+
+border: 1px solid var(--border-soft);
+
+overflow: hidden;
+
+flex-shrink: 0;
+
+display: grid;
+
+place-items: center;
+
+}
+
+
+
+.partner-pill-item img {
+
+width: 100%;
+
+height: 100%;
+
+object-fit: contain;
+
+padding: 9px 14px;
+
+}
+
+
+
+.partner-pill-fallback {
+
+width: 100%;
+
+height: 100%;
+
+place-items: center;
+
+font-size: 0.74rem;
+
+font-weight: 700;
+
+color: var(--navy-800);
+
+padding-inline: 12px;
+
+text-align: center;
+
+}
+
+
+
+/* =========================================================
+
+ 4\. SECTION HEADERS & BACKGROUNDS
+
+ \========================================================= */
+
+.section-block {
+
+padding: 60px 0;
+
+}
+
+
+
+.section-dark-cards {
+
+background: radial-gradient(circle at 50% 0%, #112240 0%, #050c18 72%);
+
+color: var(--white);
+
+}
+
+
+
+.section-cloud {
+
+background: var(--cloud-50);
+
+}
+
+
+
+.section-white {
+
+background: var(--white);
+
+}
+
+
+
+.section-head {
+
+margin-bottom: 24px;
+
+max-width: 680px;
+
+}
+
+
+
+.section-tag {
+
+display: inline-block;
+
+padding: 4px 12px;
+
+border-radius: 999px;
+
+background: rgba(20, 184, 166, 0.14);
+
+color: var(--tosca-600);
+
+font-size: 0.74rem;
+
+font-weight: 700;
+
+margin-bottom: 8px;
+
+}
+
+
+
+.tag-tosca {
+
+background: rgba(45, 212, 191, 0.16);
+
+color: var(--tosca-400);
+
+}
+
+
+
+.section-head h2 {
+
+margin: 0 0 8px;
+
+font-size: clamp(1.32rem, 4.4vw, 2.2rem);
+
+font-weight: 800;
+
+line-height: 1.22;
+
+}
+
+
+
+.section-head p {
+
+margin: 0;
+
+font-size: clamp(0.84rem, 3vw, 0.96rem);
+
+color: var(--text-muted);
+
+}
+
+
+
+.section-head-light p {
+
+color: rgba(255, 255, 255, 0.76);
+
+}
+
+
+
+.word-clip {
+
+display: inline-block;
+
+overflow: hidden;
+
+vertical-align: bottom;
+
+margin-right: 0.25em;
+
+}
+
+
+
+.word-item {
+
+display: inline-block;
+
+}
+
+
+
+/* =========================================================
+
+ 5\. 5 CARD LAYANAN WARNA-WARNI (INSPIRASI FOTO) + SWIPE HP
+
+ \========================================================= */
+
+.services-horizontal-wrap {
+
+width: 100%;
+
+}
+
+
+
+.services-deck {
+
+display: grid;
+
+grid-template-columns: repeat(5, minmax(0, 1fr));
+
+gap: 16px;
+
+align-items: stretch;
+
+}
+
+
+
+.service-gloss-card {
+
+position: relative;
+
+border-radius: 26px;
+
+overflow: hidden;
+
+color: var(--white);
+
+display: flex;
+
+flex-direction: column;
+
+border: 1px solid rgba(255, 255, 255, 0.22);
+
+box-shadow: 0 18px 36px rgba(0, 0, 0, 0.42);
+
+transition: transform 0.28s ease, box-shadow 0.28s ease;
+
+}
+
+
+
+.service-gloss-card::before {
+
+content: "";
+
+position: absolute;
+
+inset: 0;
+
+background: linear-gradient(145deg, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0.02) 48%, transparent 100%);
+
+pointer-events: none;
+
+z-index: 2;
+
+}
+
+
+
+.service-gloss-card:hover {
+
+transform: translateY(-7px);
+
+}
+
+
+
+.service-gloss-card.is-featured {
+
+box-shadow: 0 0 34px rgba(16, 185, 129, 0.35), 0 20px 40px rgba(0, 0, 0, 0.48);
+
+}
+
+
+
+/* 5 Warna sesuai referensi visual */
+
+.card-swatch-1 {
+
+background: linear-gradient(155deg, #283593 0%, #3949ab 55%, #1e2761 100%);
+
+}
+
+.card-swatch-2 {
+
+background: linear-gradient(155deg, #d97706 0%, #ea580c 58%, #9a3412 100%);
+
+}
+
+.card-swatch-3 {
+
+background: linear-gradient(155deg, #10b981 0%, #059669 58%, #065f46 100%);
+
+}
+
+.card-swatch-4 {
+
+background: linear-gradient(155deg, #db2777 0%, #be185d 58%, #831843 100%);
+
+}
+
+.card-swatch-5 {
+
+background: linear-gradient(155deg, #0d9488 0%, #0284c7 60%, #115e59 100%);
+
+}
+
+
+
+.service-photo-box {
+
+width: 100%;
+
+aspect-ratio: 16 / 10;
+
+position: relative;
+
+overflow: hidden;
+
+background: rgba(255, 255, 255, 0.1);
+
+}
+
+
+
+.service-photo-box img {
+
+width: 100%;
+
+height: 100%;
+
+object-fit: cover;
+
+}
+
+
+
+.service-photo-placeholder {
+
+width: 100%;
+
+height: 100%;
+
+flex-direction: column;
+
+align-items: center;
+
+justify-content: center;
+
+gap: 2px;
+
+padding: 10px;
+
+text-align: center;
+
+}
+
+
+
+.card-num-big {
+
+font-size: 1.55rem;
+
+font-weight: 800;
+
+line-height: 1.05;
+
+letter-spacing: -0.02em;
+
+}
+
+
+
+.service-photo-placeholder small {
+
+font-size: 0.65rem;
+
+font-weight: 700;
+
+letter-spacing: 0.12em;
+
+opacity: 0.88;
+
+}
+
+
+
+.service-gloss-body {
+
+position: relative;
+
+z-index: 3;
+
+padding: 15px 14px 18px;
+
+display: flex;
+
+flex-direction: column;
+
+gap: 6px;
+
+flex: 1;
+
+}
+
+
+
+.service-gloss-body h3 {
+
+margin: 0;
+
+font-size: 0.96rem;
+
+font-weight: 800;
+
+line-height: 1.28;
+
+}
+
+
+
+.service-gloss-body p {
+
+margin: 0;
+
+font-size: 0.78rem;
+
+line-height: 1.48;
+
+color: rgba(255, 255, 255, 0.9);
+
+}
+
+
+
+/* =========================================================
+
+ 6\. KEUNGGULAN: HORIZONTAL + FLOATING HIDUP
+
+ \========================================================= */
+
+.advantage-horizontal-row {
+
+display: grid;
+
+grid-template-columns: repeat(4, minmax(0, 1fr));
+
+gap: 14px;
+
+padding-top: 8px;
+
+}
+
+
+
+.adv-float-card {
+
+padding: 18px 15px;
+
+border-radius: 20px;
+
+background: var(--white);
+
+border: 1px solid var(--border-soft);
+
+box-shadow: 0 12px 26px rgba(11, 29, 54, 0.08);
+
+animation: cardFloatBob 3.8s ease-in-out infinite;
+
+min-width: 0;
+
+}
+
+
+
+.float-a {
+
+animation-delay: 0s;
+
+}
+
+.float-b {
+
+animation-delay: 0.65s;
+
+}
+
+.float-c {
+
+animation-delay: 1.3s;
+
+}
+
+.float-d {
+
+animation-delay: 1.95s;
+
+}
+
+
+
+@keyframes cardFloatBob {
+
+0%,
+
+100% {
+
+  transform: translateY(0px);
+
+}
+
+50% {
+
+  transform: translateY(-8px);
+
+}
+
+}
+
+
+
+.adv-num {
+
+display: inline-grid;
+
+place-items: center;
+
+width: 30px;
+
+height: 30px;
+
+border-radius: 9px;
+
+background: rgba(20, 184, 166, 0.16);
+
+color: var(--tosca-600);
+
+font-size: 0.78rem;
+
+font-weight: 800;
+
+margin-bottom: 10px;
+
+}
+
+
+
+.adv-float-card h3 {
+
+margin: 0 0 6px;
+
+font-size: 0.95rem;
+
+font-weight: 800;
+
+color: var(--navy-900);
+
+}
+
+
+
+.adv-float-card p {
+
+margin: 0;
+
+font-size: 0.8rem;
+
+line-height: 1.48;
+
+color: var(--text-muted);
+
+}
+
+
+
+/* =========================================================
+
+ 7\. ALAMAT: MAP KIRI & KANTOR CABANG TETAP DI KANAN
+
+ \========================================================= */
+
+.map-split-always-row {
+
+display: grid;
+
+grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+
+gap: 16px;
+
+align-items: stretch;
+
+}
+
+
+
+.map-frame-box {
+
+border-radius: 20px;
+
+overflow: hidden;
+
+border: 1px solid var(--border-soft);
+
+box-shadow: 0 12px 28px rgba(11, 29, 54, 0.08);
+
+min-height: 360px;
+
+min-width: 0;
+
+}
+
+
+
+.map-frame-box iframe {
+
+width: 100%;
+
+height: 100%;
+
+min-height: 360px;
+
+border: 0;
+
+display: block;
+
+}
+
+
+
+.office-list-col {
+
+display: flex;
+
+flex-direction: column;
+
+gap: 10px;
+
+min-width: 0;
+
+}
+
+
+
+.loc-card {
+
+padding: 14px 15px;
+
+border-radius: 16px;
+
+background: var(--cloud-50);
+
+border: 1.5px solid var(--border-soft);
+
+cursor: pointer;
+
+transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+
+}
+
+
+
+.loc-card:hover {
+
+transform: translateY(-2px);
+
+}
+
+
+
+.loc-card.is-selected {
+
+background: #effcf9;
+
+border-color: var(--tosca-500);
+
+}
+
+
+
+.loc-card h4 {
+
+margin: 0 0 4px;
+
+font-size: 0.9rem;
+
+font-weight: 800;
+
+color: var(--navy-900);
+
+}
+
+
+
+.loc-card p {
+
+margin: 0 0 8px;
+
+font-size: 0.78rem;
+
+line-height: 1.45;
+
+color: var(--text-muted);
+
+}
+
+
+
+.loc-link {
+
+display: inline-flex;
+
+align-items: center;
+
+gap: 4px;
+
+font-size: 0.76rem;
+
+font-weight: 700;
+
+color: var(--tosca-600);
+
+text-decoration: none;
+
+}
+
+
+
+.loc-link:hover {
+
+text-decoration: underline;
+
+}
+
+
+
+/* =========================================================
+
+ 8\. FIND US: TETAP MENYAMPING (DIKECILKAN DI HP)
+
+ \========================================================= */
+
+.section-findus {
+
+background: var(--cloud-50);
+
+border-top: 1px solid var(--border-soft);
+
+}
+
+
+
+.findus-horizontal-row {
+
+display: flex;
+
+flex-wrap: nowrap;
+
+gap: 12px;
+
+overflow-x: auto;
+
+padding-bottom: 4px;
+
+scrollbar-width: thin;
+
+}
+
+
+
+.findus-chip-card {
+
+flex: 1 1 0;
+
+min-width: 170px;
+
+padding: 14px 16px;
+
+border-radius: 16px;
+
+background: var(--white);
+
+border: 1px solid var(--border-soft);
+
+text-decoration: none;
+
+color: var(--text-dark);
+
+display: flex;
+
+align-items: center;
+
+justify-content: space-between;
+
+gap: 10px;
+
+box-shadow: 0 8px 20px rgba(11, 29, 54, 0.05);
+
+transition: transform 0.2s ease, border-color 0.2s ease;
+
+}
+
+
+
+.findus-chip-card:hover {
+
+transform: translateY(-3px);
+
+border-color: var(--tosca-500);
+
+}
+
+
+
+.findus-chip-info strong {
+
+display: block;
+
+font-size: 0.86rem;
+
+font-weight: 800;
+
+color: var(--navy-900);
+
+}
+
+
+
+.findus-chip-info span {
+
+display: block;
+
+font-size: 0.74rem;
+
+color: var(--text-muted);
+
+}
+
+
+
+.findus-arrow {
+
+font-size: 0.95rem;
+
+font-weight: 800;
+
+color: var(--tosca-600);
+
+flex-shrink: 0;
+
+}
+
+
+
+/* =========================================================
+
+ 9\. FOOTER & DRAGGABLE AI MASCOT
+
+ \========================================================= */
+
+.site-footer {
+
+background: var(--navy-950);
+
+color: rgba(255, 255, 255, 0.78);
+
+padding: 6px 0;
+
+font-size: 0.66rem;
+
+}
+
+
+
+.footer-inner {
+
+display: flex;
+
+flex-wrap: wrap;
+
+align-items: center;
+
+justify-content: space-between;
+
+gap: 4px;
+
+}
+
+
+
+.footer-inner p {
+
+margin: 0;
+
+}
+
+
+
+.draggable-mascot {
+
+position: fixed;
+
+right: 18px;
+
+bottom: 18px;
+
+z-index: 950;
+
+width: 50px;
+
+height: 50px;
+
+border-radius: 999px;
+
+border: 2px solid rgba(255, 255, 255, 0.45);
+
+background: linear-gradient(135deg, var(--tosca-400), var(--tosca-600));
+
+color: var(--navy-950);
+
+font-weight: 800;
+
+font-size: 0.86rem;
+
+box-shadow: 0 12px 26px rgba(13, 148, 136, 0.42);
+
+cursor: grab;
+
+display: grid;
+
+place-items: center;
+
+touch-action: none;
+
+}
+
+
+
+.draggable-mascot:active {
+
+cursor: grabbing;
+
+}
+
+
+
+.ai-assistant-panel {
+
+position: fixed;
+
+right: 18px;
+
+bottom: 78px;
+
+z-index: 960;
+
+width: min(300px, calc(100vw - 36px));
+
+padding: 15px 16px;
+
+border-radius: 18px;
+
+background: rgba(11, 29, 54, 0.94);
+
+backdrop-filter: blur(16px);
+
+color: var(--white);
+
+border: 1px solid rgba(255, 255, 255, 0.16);
+
+box-shadow: 0 18px 36px rgba(0, 0, 0, 0.35);
+
+display: none;
+
+}
+
+
+
+.ai-assistant-panel.is-open {
+
+display: block;
+
+}
+
+
+
+.ai-panel-head {
+
+display: flex;
+
+align-items: center;
+
+justify-content: space-between;
+
+margin-bottom: 6px;
+
+font-size: 0.88rem;
+
+}
+
+
+
+.ai-panel-head button {
+
+border: 0;
+
+background: transparent;
+
+color: rgba(255, 255, 255, 0.75);
+
+font-size: 1.2rem;
+
+line-height: 1;
+
+cursor: pointer;
+
+}
+
+
+
+.ai-assistant-panel p {
+
+margin: 0;
+
+font-size: 0.78rem;
+
+line-height: 1.5;
+
+color: rgba(255, 255, 255, 0.84);
+
+}
+
+
+
+/* =========================================================
+
+ 10\. RESPONSIVE MOBILE (HP) Ã¢â‚¬â€ SEMUA SESUAI PERMINTAAN
+
+ \========================================================= */
+
+@media (max-width: 900px) {
+
+.services-deck {
+
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+
+}
+
+.advantage-horizontal-row {
+
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+}
+
+}
+
+
+
+@media (max-width: 760px) {
+
+/* 2. Navbar HP jadi Burger */
+
+.nav-actions {
+
+  display: block;
+
+}
+
+
+
+.nav-links {
+
+  display: none;
+
+  position: absolute;
+
+  top: calc(100% + 8px);
+
+  left: 0;
+
+  right: 0;
+
+  flex-direction: column;
+
+  align-items: stretch;
+
+  gap: 4px;
+
+  padding: 10px;
+
+  border-radius: 22px;
+
+  background: rgba(11, 29, 54, 0.95);
+
+  backdrop-filter: blur(18px);
+
+  border: 1px solid rgba(255, 255, 255, 0.16);
+
+  box-shadow: 0 18px 36px rgba(5, 12, 24, 0.42);
+
+}
+
+
+
+.nav-links.is-open {
+
+  display: flex;
+
+}
+
+
+
+.nav-links a {
+
+  padding: 10px 14px;
+
+  font-size: 0.86rem;
+
+}
+
+
+
+/* 4. 5 Card Layanan di HP: Horizontal Swipe Sendiri */
+
+.services-deck {
+
+  display: flex;
+
+  flex-direction: row;
+
+  overflow-x: auto;
+
+  scroll-snap-type: x mandatory;
+
+  -webkit-overflow-scrolling: touch;
+
+  gap: 12px;
+
+  padding: 4px 2px 14px;
+
+  scrollbar-width: none;
+
+}
+
+
+
+.services-deck::-webkit-scrollbar {
+
+  display: none;
+
+}
+
+
+
+.service-gloss-card {
+
+  flex: 0 0 66vw;
+
+  max-width: 265px;
+
+  scroll-snap-align: start;
+
+  border-radius: 22px;
+
+}
+
+
+
+/* 5. Keunggulan di HP: Urutan Horizontal + Floating */
+
+.advantage-horizontal-row {
+
+  display: flex;
+
+  flex-direction: row;
+
+  overflow-x: auto;
+
+  scroll-snap-type: x mandatory;
+
+  -webkit-overflow-scrolling: touch;
+
+  gap: 10px;
+
+  padding: 10px 2px 12px;
+
+  scrollbar-width: none;
+
+}
+
+
+
+.advantage-horizontal-row::-webkit-scrollbar {
+
+  display: none;
+
+}
+
+
+
+.adv-float-card {
+
+  flex: 0 0 175px;
+
+  padding: 14px 12px;
+
+  scroll-snap-align: start;
+
+}
+
+
+
+/* 6. Kantor & Cabang Tetap di Kanan Map (Dikecilkan, Tidak Turun ke Bawah) */
+
+.map-split-always-row {
+
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+
+  gap: 8px;
+
+}
+
+
+
+.map-frame-box,
+
+.map-frame-box iframe {
+
+  min-height: 250px;
+
+  border-radius: 14px;
+
+}
+
+
+
+.office-list-col {
+
+  gap: 7px;
+
+}
+
+
+
+.loc-card {
+
+  padding: 9px 10px;
+
+  border-radius: 12px;
+
+}
+
+
+
+.loc-card h4 {
+
+  font-size: 0.74rem;
+
+  line-height: 1.25;
+
+}
+
+
+
+.loc-card p {
+
+  font-size: 0.65rem;
+
+  line-height: 1.32;
+
+  margin-bottom: 5px;
+
+}
+
+
+
+.loc-link {
+
+  font-size: 0.65rem;
+
+}
+
+
+
+/* 7. Find Us Tetap Menyamping di HP (Dikecilkan, Tidak Turun ke Bawah) */
+
+.findus-horizontal-row {
+
+  gap: 8px;
+
+}
+
+
+
+.findus-chip-card {
+
+  min-width: 124px;
+
+  padding: 10px 10px;
+
+  border-radius: 12px;
+
+  gap: 6px;
+
+}
+
+
+
+.findus-chip-info strong {
+
+  font-size: 0.72rem;
+
+}
+
+
+
+.findus-chip-info span {
+
+  font-size: 0.62rem;
+
+}
+
+
+
+.findus-arrow {
+
+  font-size: 0.8rem;
+
+}
+
+}
+
+/* =========================================================
+   PENYESUAIAN VISUAL: GLASS UI, HERO LEBIH TERLIHAT, MOBILE
+   ========================================================= */
+.glass-nav {
+  background: linear-gradient(135deg, rgba(12, 31, 55, .76), rgba(8, 20, 38, .58));
+  border: 1px solid rgba(255,255,255,.26);
+  box-shadow: 0 18px 48px rgba(2,8,23,.32), inset 0 1px 0 rgba(255,255,255,.16);
+  backdrop-filter: blur(24px) saturate(190%);
+  -webkit-backdrop-filter: blur(24px) saturate(190%);
+}
+.hero-slide { opacity: 0; filter: brightness(.95) saturate(1.12); transition: opacity 1s ease; }
+.hero-slide.is-active { opacity: .78; }
+.hero-overlay {
+  background: linear-gradient(90deg, rgba(3,10,22,.76) 0%, rgba(3,10,22,.48) 58%, rgba(3,10,22,.25) 100%),
+              linear-gradient(180deg, rgba(3,10,22,.22) 0%, rgba(3,10,22,.62) 100%);
+}
+.hero-content { text-shadow: 0 2px 18px rgba(0,0,0,.24); }
+.hero-pill, .stat-glass-card {
+  background: rgba(255,255,255,.13);
+  border: 1px solid rgba(255,255,255,.28);
+  box-shadow: 0 12px 32px rgba(0,0,0,.16), inset 0 1px 0 rgba(255,255,255,.18);
+  backdrop-filter: blur(20px) saturate(170%);
+  -webkit-backdrop-filter: blur(20px) saturate(170%);
+}
+.stat-glass-card { background: rgba(255,255,255,.11); }
+.btn-glass { background: rgba(255,255,255,.16); border-color: rgba(255,255,255,.34); }
+.service-gloss-card { background-color: rgba(255,255,255,.12); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); }
+
+/* Active navbar mengikuti section yang sedang terlihat. */
+.nav-links a.is-active { background: var(--tosca-500); color: var(--navy-950); }
+html { scroll-padding-top: 90px; }
+
+@media (max-width: 760px) {
+  .container { width: min(100% - 32px, 620px); }
+  .glass-nav-wrap { top: max(8px, env(safe-area-inset-top)); padding-inline: 10px; }
+  .glass-nav { min-height: 54px; padding: 7px 10px 7px 12px; border-radius: 22px; }
+  .brand-text strong { font-size: .78rem; }
+  .brand-text span { font-size: .61rem; }
+  .hero-pin { min-height: 100svh; padding: 104px 0 34px; }
+  .hero-title { font-size: clamp(1.7rem, 7vw, 2.45rem); line-height: 1.16; }
+  .hero-subtitle { font-size: .94rem; line-height: 1.58; }
+  .hero-stats-grid { grid-template-columns: repeat(3, minmax(0,1fr)); gap: 7px; }
+  .stat-glass-card { padding: 11px 8px; border-radius: 13px; }
+  .stat-num { font-size: clamp(.95rem, 4.2vw, 1.35rem); overflow-wrap: anywhere; }
+  .stat-label { font-size: .65rem; overflow-wrap: anywhere; }
+  .section-block { padding: 48px 0; }
+  .map-split-always-row { grid-template-columns: minmax(0,1fr); }
+  .map-frame-box, .map-frame-box iframe { min-height: 250px; }
+  .office-list-col { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .loc-card { min-width: 0; }
+  .loc-card h4, .loc-card p { overflow-wrap: anywhere; }
+  .findus-horizontal-row { flex-wrap: wrap; overflow: visible; }
+  .findus-chip-card { flex: 1 1 calc(50% - 8px); min-width: 0; }
+  .footer-inner { align-items: flex-start; }
+}
+@media (max-width: 390px) {
+  .container { width: calc(100% - 28px); }
+  .brand-text strong { max-width: 190px; }
+  .hero-title { font-size: clamp(1.55rem, 7.2vw, 1.9rem); }
+  .hero-cta-row { gap: 8px; }
+  .btn-tosca, .btn-glass { padding: 10px 13px; font-size: .78rem; }
+  .office-list-col { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+
+/* Revisi Find Us: ikon kanal resmi */
+.findus-chip-card {
+  justify-content: flex-start;
+  min-height: 72px;
+  padding: 12px 14px;
+}
+
+.findus-icon {
+  width: 38px;
+  height: 38px;
+  flex: 0 0 38px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  color: var(--tosca-600);
+  background: rgba(13, 148, 136, 0.10);
+}
+
+.findus-icon svg {
+  display: block;
+  width: 21px;
+  height: 21px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.findus-icon .icon-fill { fill: currentColor; stroke: none; }
+.findus-chip-info { min-width: 0; flex: 1; }
+.findus-chip-info strong, .findus-chip-info span { overflow-wrap: anywhere; }
+.findus-arrow { margin-left: auto; }
+
+.site-footer { padding: 5px 0; font-size: 0.64rem; }
+.footer-inner { justify-content: center; gap: 0; text-align: center; }
+.footer-inner p { line-height: 1.35; }
+
+@media (max-width: 760px) {
+  .site-footer { padding: 5px 0; }
+  .footer-inner { align-items: center; }
+  .findus-chip-card { min-height: 64px; padding: 9px 10px; gap: 8px; }
+  .findus-icon { width: 32px; height: 32px; flex-basis: 32px; border-radius: 10px; }
+  .findus-icon svg { width: 18px; height: 18px; }
+  .findus-chip-info strong { font-size: 0.76rem; }
+  .findus-chip-info span { font-size: 0.66rem; }
+}
+
+
+/* Layout kantor di HP: 2 kolom x 3 baris untuk 6 lokasi */
+@media (max-width: 760px) {
+  .office-list-col {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .loc-card {
+    min-width: 0;
+    height: 100%;
+  }
+}
+
+/* Mobile office cards: exactly two columns; six locations form three rows. */
+@media (max-width: 760px) {
+  .office-list-col {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: 1fr;
+    gap: 8px;
+  }
+  .loc-card { min-width: 0; height: 100%; }
+  .loc-link-disabled { opacity: .65; cursor: default; }
+}
