@@ -175,3 +175,58 @@
 @media (prefers-reduced-motion: reduce) {
   .ai-chat-panel, .draggable-mascot img { transition: none; }
 }
+
+/* FIX MOBILE: area pesan chatbot bisa di-scroll dengan sentuhan (iOS Safari & Android) */
+.ai-chat-panel {
+  min-height: 0;
+}
+
+.ai-chat-header,
+.ai-chat-suggestions,
+.ai-chat-form,
+.ai-chat-disclaimer {
+  flex: 0 0 auto;
+}
+
+.ai-chat-messages {
+  flex: 1 1 0%;
+  min-height: 0;
+  height: 0;
+  overflow-y: scroll;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: contain;
+  touch-action: pan-y;
+  scrollbar-gutter: stable;
+}
+
+.ai-message,
+.ai-message-bubble {
+  flex-shrink: 0;
+}
+
+@media (max-width: 600px) {
+  .ai-chat-panel {
+    top: max(12px, env(safe-area-inset-top));
+    bottom: max(88px, calc(env(safe-area-inset-bottom) + 78px));
+    height: auto;
+    min-height: 0;
+    max-height: none;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .ai-chat-messages {
+    flex: 1 1 0%;
+    min-height: 0;
+    height: 0;
+    padding-bottom: 18px;
+    overscroll-behavior: contain;
+    touch-action: pan-y;
+  }
+
+  .ai-chat-form textarea {
+    max-height: 88px;
+  }
+}

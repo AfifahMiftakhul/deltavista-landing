@@ -1,6 +1,7 @@
 import {
   initHeroSlideshow,
   initPartnerMarquee,
+  initServiceCarousel,
   initBurgerMenu,
   initScrollAndMotion,
   initInteractiveMap,
@@ -11,6 +12,7 @@ import { initAiChat } from "./chat-ai.js";
 document.addEventListener("DOMContentLoaded", () => {
   initHeroSlideshow();
   initPartnerMarquee();
+  initServiceCarousel();
   initBurgerMenu();
   initScrollAndMotion();
   initInteractiveMap();

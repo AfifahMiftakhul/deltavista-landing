@@ -25,7 +25,9 @@ export function initAiChat() {
     panel.classList.toggle("is-open", open);
     panel.setAttribute("aria-hidden", String(!open));
     mascot.setAttribute("aria-expanded", String(open));
-    if (open) window.setTimeout(() => input.focus(), 180);
+    if (open && window.matchMedia("(min-width: 601px)").matches) {
+      window.setTimeout(() => input.focus(), 180);
+    }
   };
 
   mascot.addEventListener("click", () => {
@@ -76,7 +78,12 @@ export function initAiChat() {
   mascot.addEventListener("pointerup", endDrag);
   mascot.addEventListener("pointercancel", endDrag);
 
-  const scrollToBottom = () => { messagesEl.scrollTop = messagesEl.scrollHeight; };
+  const scrollToBottom = () => {
+    // Wait for layout so the flex scroll area has its final height on mobile Safari.
+    requestAnimationFrame(() => {
+      messagesEl.scrollTop = messagesEl.scrollHeight;
+    });
+  };
 
   const addMessage = (role, text, extraClass = "") => {
     const wrapper = document.createElement("div");

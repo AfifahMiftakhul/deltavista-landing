@@ -30,6 +30,15 @@ export function initPartnerMarquee() {
   const render = item => `<div class="partner-pill-item" title="${item.name}"><img src="${item.image}" alt="${item.name}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'"><div class="partner-pill-fallback" style="display:none">${item.name}</div></div>`;
   const html = partners.map(render).join("");
   track.innerHTML = html + html;
+  const restartTicker = () => {
+    track.style.animation = "none";
+    void track.offsetHeight;
+    track.style.animation = "";
+  };
+  window.addEventListener("pageshow", restartTicker);
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) restartTicker();
+  });
 }
 
 export function initBurgerMenu() {
@@ -113,8 +122,27 @@ export function initScrollAndMotion() {
     gsap.from(el.querySelectorAll(".word-item"), { yPercent: 105, opacity: 0, duration: .6, stagger: .05, ease: "power3.out", clearProps: "transform", scrollTrigger: { trigger: el, start: "top 88%", once: true } });
   });
   document.querySelectorAll(".stagger-group").forEach(group => {
+    // Kartu 5 pilar memiliki animasi carousel sendiri.
+    // Jangan ikut animasi GSAP stagger agar tidak tertinggal dalam opacity: 0
+    // pada sebagian perangkat mobile / saat ScrollTrigger belum refresh.
+    if (group.id === "servicesDeck") return;
+
     const cards = group.querySelectorAll(".stagger-card");
-    if (cards.length) gsap.from(cards, { y: 22, opacity: 0, duration: .55, stagger: .08, ease: "power2.out", clearProps: "transform", scrollTrigger: { trigger: group, start: "top 88%", once: true } });
+    if (cards.length) {
+      gsap.from(cards, {
+        y: 22,
+        opacity: 0,
+        duration: .55,
+        stagger: .08,
+        ease: "power2.out",
+        clearProps: "transform",
+        scrollTrigger: {
+          trigger: group,
+          start: "top 88%",
+          once: true
+        }
+      });
+    }
   });
   document.querySelectorAll(".count-up").forEach(el => {
     const target = parseFloat(el.dataset.target || "0"), prefix = el.dataset.prefix || "", suffix = el.dataset.suffix || "", decimals = parseInt(el.dataset.decimals || "0", 10), counter = { val: 0 };
@@ -122,6 +150,59 @@ export function initScrollAndMotion() {
   });
 }
 
+
+export function initServiceCarousel() {
+  const deck = document.getElementById("servicesDeck");
+  if (!deck) return;
+
+  const cards = [...deck.querySelectorAll(".service-gloss-card")];
+  if (!cards.length) return;
+
+  const setActiveCard = () => {
+    if (window.innerWidth > 760) {
+      cards.forEach(card => {
+        card.classList.remove("is-active");
+        card.style.zIndex = "";
+      });
+      return;
+    }
+
+    const deckRect = deck.getBoundingClientRect();
+    const center = deckRect.left + deckRect.width / 2;
+    let active = null;
+    let minDistance = Infinity;
+
+    cards.forEach(card => {
+      const rect = card.getBoundingClientRect();
+      const distance = Math.abs((rect.left + rect.width / 2) - center);
+      if (distance < minDistance) {
+        minDistance = distance;
+        active = card;
+      }
+    });
+
+    cards.forEach((card, index) => {
+      const isActive = card === active;
+      card.classList.toggle("is-active", isActive);
+      card.style.zIndex = isActive ? "20" : String(10 - Math.abs(cards.indexOf(card) - cards.indexOf(active || card)));
+    });
+  };
+
+  let ticking = false;
+  const scheduleUpdate = () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => {
+      setActiveCard();
+      ticking = false;
+    });
+  };
+
+  deck.addEventListener("scroll", scheduleUpdate, { passive: true });
+  window.addEventListener("resize", scheduleUpdate, { passive: true });
+  window.addEventListener("pageshow", scheduleUpdate);
+  requestAnimationFrame(() => requestAnimationFrame(setActiveCard));
+}
 export function initInteractiveMap() {
   const iframe = document.getElementById("googleMapIframe"), list = document.getElementById("locationCardsList");
   if (!iframe || !list) return;
