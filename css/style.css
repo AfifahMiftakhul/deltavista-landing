@@ -931,6 +931,17 @@ transform: translateY(-7px);
 box-shadow: 0 0 34px rgba(16, 185, 129, 0.35), 0 20px 40px rgba(0, 0, 0, 0.48);
 
 }
+/* PERKECIL CARD 5 PILAR KHUSUS HP */
+@media (max-width: 760px) {
+  .services-deck {
+    gap: 10px;
+  }
+
+  .service-gloss-card {
+    flex: 0 0 64vw !important;
+    width: 64vw !important;
+  }
+}
 
 /* 5 Warna sesuai referensi visual */
 
