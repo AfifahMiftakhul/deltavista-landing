@@ -2480,3 +2480,66 @@ html { scroll-padding-top: 90px; }
     visibility: visible !important;
   }
 }
+
+
+/* FIX MARQUEE HP: animasi bergerak stabil pada Safari iOS dan Android */
+.partner-marquee-viewport {
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+}
+
+.partner-marquee-track {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  min-width: max-content;
+  gap: 14px;
+  animation: none;
+  transform: translate3d(0, 0, 0);
+  will-change: transform;
+}
+
+.partner-marquee-group {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 14px;
+  width: max-content;
+}
+
+.partner-marquee-track.is-running {
+  animation: partnerMarqueeLoop 26s linear infinite !important;
+  animation-play-state: running !important;
+}
+
+@keyframes partnerMarqueeLoop {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+
+@media (max-width: 760px) {
+  .partner-marquee-viewport {
+    overflow: hidden !important;
+    touch-action: pan-y;
+  }
+  .partner-marquee-track,
+  .partner-marquee-track.is-running {
+    animation: partnerMarqueeLoop 22s linear infinite !important;
+    animation-play-state: running !important;
+    -webkit-animation: partnerMarqueeLoop 22s linear infinite !important;
+  }
+  .partner-marquee-group {
+    flex-wrap: nowrap;
+  }
+  .partner-pill-item {
+    flex: 0 0 158px !important;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .partner-marquee-viewport:hover .partner-marquee-track {
+    animation-play-state: paused !important;
+  }
+}
