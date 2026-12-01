@@ -2491,8 +2491,8 @@ html { scroll-padding-top: 90px; }
   }
 
   #layanan #servicesDeck .service-gloss-card {
-    flex-basis: 68vw !important;
-    width: 68vw !important;
+    flex-basis: 63vw !important;
+    width: 63vw !important;
     max-width: 280px !important;
     min-height: 230px !important;
     margin-right: -22vw !important;
@@ -2507,8 +2507,8 @@ html { scroll-padding-top: 90px; }
   }
 
   #layanan #servicesDeck .service-gloss-card {
-    flex-basis: 66vw !important;
-    width: 66vw !important;
+    flex-basis: 63vw !important;
+    width: 63vw !important;
     max-width: 260px !important;
     min-height: 220px !important;
     margin-right: -21vw !important;
