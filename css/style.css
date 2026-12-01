@@ -2543,3 +2543,23 @@ html { scroll-padding-top: 90px; }
     animation-play-state: paused !important;
   }
 }
+
+
+/* MITRA: non-interaktif agar animasi tidak berhenti saat disentuh/di-hover */
+.partner-marquee-viewport,
+.partner-marquee-track,
+.partner-marquee-group,
+.partner-pill-item,
+.partner-pill-item img {
+  pointer-events: none !important;
+  -webkit-user-select: none !important;
+  user-select: none !important;
+}
+.partner-marquee-track,
+.partner-marquee-track.is-running,
+.partner-marquee-viewport:hover .partner-marquee-track,
+.partner-marquee-viewport:active .partner-marquee-track,
+.partner-marquee-viewport:focus-within .partner-marquee-track {
+  animation-play-state: running !important;
+  -webkit-animation-play-state: running !important;
+}
