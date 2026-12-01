@@ -2596,20 +2596,25 @@ html { scroll-padding-top: 90px; }
   animation-play-state: running !important;
   -webkit-animation-play-state: running !important;
 }
-
-/* MITRA: hilangkan bingkai oval tanpa mengubah animasi marquee */
-.partner-pill-item {
-  background: transparent !important;
-  border: 0 !important;
+/* HAPUS SELURUH BINGKAI LOGO MITRA */
+.partner-pill-item,
+.partner-pill-item img {
+  border: none !important;
   border-radius: 0 !important;
+  background: transparent !important;
   box-shadow: none !important;
+}
+
+.partner-pill-item {
+  width: 158px;
+  height: 58px;
   overflow: visible !important;
 }
 
 .partner-pill-item img {
-  border: 0 !important;
-  border-radius: 0 !important;
-  background: transparent !important;
-  box-shadow: none !important;
+  display: block;
+  width: 100%;
+  height: 100%;
   padding: 0 !important;
+  object-fit: contain;
 }
